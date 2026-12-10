@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "taxYear": 2026,
+  "version": "2026.1-credit-settlement",
+  "effectiveFrom": "2026-01-01",
+  "effectiveThrough": "2026-12-31",
+  "policies": {
+    "employment": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "근로소득 산출세액 구간별 공제와 총급여 한도. 중소기업 취업 감면을 적용했으면 산출세액 대비 실제 감면액 비율로 조정한다.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1028573691",
+          "provision": "소득세법 제59조"
+        },
+        {
+          "url": "https://www.nts.go.kr/upload/english/sub/2020%20Easy%20Guide%20for%20Foreigners%27%20Year-end%20Tax%20Settlement.pdf#page=92",
+          "provision": "국세청 외국인 근로자 연말정산 안내 IV-2"
+        }
+      ],
+      "values": {
+        "taxCut": 1300000,
+        "lowRate": 0.55,
+        "highRate": 0.3,
+        "gross1": 33000000,
+        "gross2": 70000000,
+        "gross3": 120000000,
+        "cap1": 740000,
+        "cap2": 660000,
+        "cap3": 500000,
+        "cap4": 200000,
+        "slope1": 0.008,
+        "slope2": 0.5
+      }
+    },
+    "child": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "기본공제 자녀·손자녀의 정기 공제, 자녀의 해당 연도 출산·입양 공제 및 2026년 경과조치.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029624009",
+          "provision": "소득세법 제59조의2"
+        },
+        {
+          "url": "https://www.law.go.kr/lsRvsDocListP.do?lsId=001565",
+          "provision": "소득세법 개정법률 제21548호 부칙 제2조"
+        }
+      ],
+      "values": {
+        "minAge": 9,
+        "regularAge": 13,
+        "excludedCohort": 2017,
+        "first": 250000,
+        "secondTotal": 550000,
+        "later": 400000,
+        "firstEvent": 300000,
+        "secondEvent": 500000,
+        "laterEvent": 700000
+      }
+    },
+    "marriage": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "혼인신고일의 귀속연도에 거주자 1인당 생애 1회.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1027283531",
+          "provision": "조세특례제한법 제92조"
+        }
+      ],
+      "values": {
+        "firstYear": 2024,
+        "lastYear": 2026,
+        "amount": 500000
+      }
+    },
+    "pension": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "근로소득만 있는 거주자. 적격 ISA 만기 전환금은 당해 연도 납입액에 포함하며 법정 범위 내 한도를 늘린다.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875",
+          "provision": "소득세법 제59조의3 및 소득세법 시행령 제118조의2"
+        },
+        {
+          "url": "https://taxlaw.nts.go.kr/pd/USEPDA002P.do?ntstDcmId=200000000000006505",
+          "provision": "국세청 ISA 만기전환 질의회신"
+        }
+      ],
+      "values": {
+        "grossCut": 55000000,
+        "lowRate": 0.15,
+        "highRate": 0.12,
+        "savingsLimit": 6000000,
+        "combinedLimit": 9000000,
+        "isaRate": 0.1,
+        "isaLimit": 3000000
+      }
+    },
+    "insurance": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "근로 기간의 적격 보장성보험 및 장애인전용 보장성보험. 보험료를 두 분류에 중복 적용할 수 없다.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874",
+          "provision": "소득세법 제59조의4제1항"
+        }
+      ],
+      "values": {
+        "ordinaryRate": 0.12,
+        "disabilityRate": 0.15,
+        "ordinaryLimit": 1000000,
+        "disabilityLimit": 1000000
+      }
+    },
+    "medical": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "실손 및 보전액을 제외하고 일반, 한도 없는 대상, 미숙아·선천성이상아, 난임 순으로 총급여 기준액을 차감한다.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1033409473",
+          "provision": "소득세법 제59조의4제2항"
+        },
+        {
+          "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874",
+          "provision": "소득세법 시행령 제118조의5 및 국세청 의료비"
+        }
+      ],
+      "values": {
+        "floorRate": 0.03,
+        "ordinaryRate": 0.15,
+        "prematureRate": 0.2,
+        "infertilityRate": 0.3,
+        "ordinaryLimit": 7000000,
+        "glassesLimit": 500000,
+        "postnatalLimit": 2000000
+      }
+    },
+    "education": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "근로 기간의 적격 교육비, 학생별 학교급 한도 및 초등 예체능 연령·학년 요건.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239024",
+          "provision": "소득세법 제59조의4제3항 및 국세청 2026년 교육비 안내"
+        }
+      ],
+      "values": {
+        "rate": 0.15,
+        "schoolLimit": 3000000,
+        "universityLimit": 9000000,
+        "artsAgeExclusive": 9,
+        "artsMaxGrade": 2
+      }
+    },
+    "rent": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "근로소득만 있는 거주자가 증빙한 적격 임차일수 안분액. 세대 및 계약·주소 요건과 현금영수증 중복 여부를 확인한다.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032885181",
+          "provision": "조세특례제한법 제95조의2"
+        },
+        {
+          "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025",
+          "provision": "조세특례제한법 시행령 제95조"
+        }
+      ],
+      "values": {
+        "grossLimit": 80000000,
+        "incomeLimit": 70000000,
+        "lowGross": 55000000,
+        "lowIncome": 45000000,
+        "highRate": 0.17,
+        "lowRate": 0.15,
+        "limit": 10000000
+      }
+    },
+    "donation": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "유형별 한도와 누진율을 적용한다. 정치자금·고향사랑은 항목별 합계의 원 미만을 제외하고 이월 가능 기부금은 원 납부연도와 잔액을 유지한다.",
+      "amountTreatment": "TruncateToWon",
+      "sources": [
+        {
+          "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239040",
+          "provision": "소득세법 제59조의4·제61조 및 국세청 2026년 기부금 순서·한도"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032881003",
+          "provision": "소득세법 제61조제2항"
+        },
+        {
+          "url": "https://www.law.go.kr/lsLinkProc.do?joNo=005800&lsClsCd=L&lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&mode=11",
+          "provision": "조세특례제한법 제58조"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110202&flSeq=162643839&gubun=#page=2",
+          "provision": "소득세법 시행규칙 별지 제45호서식"
+        }
+      ],
+      "values": {
+        "firstCut": 10000000,
+        "secondCut": 30000000,
+        "lowRate": 0.15,
+        "highRate": 0.3,
+        "carryYears": 10,
+        "specialCovidStart": 2021,
+        "specialCovidEnd": 2022,
+        "covidLowRate": 0.2,
+        "covidHighRate": 0.35,
+        "enhancedYear": 2024,
+        "secularRate": 0.3,
+        "religiousRate": 0.1,
+        "stockRate": 0.3,
+        "firstExactNumerator": 100,
+        "firstExactDenominator": 110,
+        "politicalCut": 100000,
+        "politicalUpper": 30000000,
+        "politicalRate": 0.15,
+        "politicalHighRate": 0.25,
+        "hometownLowCut": 100000,
+        "hometownMidCut": 200000,
+        "hometownLimit": 20000000,
+        "hometownMidRate": 0.4,
+        "hometownRate": 0.15,
+        "disasterRate": 0.3
+      }
+    },
+    "standard": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "특별소득공제, 특별세액공제 및 월세액 공제를 신청하지 않은 근로자.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1033409473",
+          "provision": "소득세법 제59조의4제9항"
+        },
+        {
+          "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874",
+          "provision": "국세청 근로소득 세액공제 안내"
+        }
+      ],
+      "values": {
+        "amount": 130000
+      }
+    },
+    "sme": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "적격 중소기업과 근로자, 적용 기간, 총급여 배분 및 연간 감면한도.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1028573667",
+          "provision": "조세특례제한법 제30조"
+        },
+        {
+          "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239023",
+          "provision": "조세특례제한법 시행령 제27조제8항 및 국세청 감면 안내"
+        }
+      ],
+      "values": {
+        "youthRate": 0.9,
+        "otherRate": 0.7,
+        "limit": 2000000,
+        "youthYears": 5,
+        "otherYears": 3,
+        "lastEntryYear": 2026
+      }
+    },
+    "otherReduction": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "정부 간 협정 및 상호주의에 따라 확인한 감면 근로소득을 배분한다.",
+      "amountTreatment": "Exact",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/법령/소득세법/제59조의5",
+          "provision": "소득세법 제59조의5"
+        }
+      ],
+      "values": {}
+    },
+    "settlement": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "감면, 이월 불가 공제, 이월 가능 공제 순으로 적용. 원천징수영수증 결정세액은 원 단위로 산정한다.",
+      "amountTreatment": "TruncateToWon",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&efGubun=Y&efYd=20260701&joAllCheck=Y&lsiSeq=280405#page=47",
+          "provision": "소득세법 제60조·제61조 및 제137조·제138조"
+        },
+        {
+          "url": "https://www.law.go.kr/flDownload.do?bylClsCd=110202&flSeq=164443847&gubun=",
+          "provision": "소득세법 시행규칙 별지 제24호서식"
+        }
+      ],
+      "values": {}
+    },
+    "local": {
+      "status": "Verified",
+      "verifiedOn": "2026-12-08",
+      "conditions": "연말정산 소득세 결정세액에 지방소득세 특별징수 비율을 적용한다.",
+      "amountTreatment": "TruncateToWon",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=15&joNo=0103&lsiSeq=282559&urlMode=lsScJoRltInfoR",
+          "provision": "지방세법 제103조의15"
+        }
+      ],
+      "values": {
+        "rate": 0.1
+      }
+    }
+  }
+}

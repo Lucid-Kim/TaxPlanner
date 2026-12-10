@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "taxYear": 2026,
+  "version": "2026.1",
+  "income": {
+    "code": "income",
+    "taxYear": 2026,
+    "version": "2026.1",
+    "effectiveFrom": "2026-01-01",
+    "effectiveThrough": "2026-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-08",
+    "pendingReason": null,
+    "brackets": [],
+    "limit": null,
+    "coveredDeductionCodes": [],
+    "conditions": "거주자의 일반 근로소득을 대상으로 합니다. 근무지별 연간 근로소득에는 비과세 근로소득이 포함되어 있어야 하고, 별도 입력한 비과세액은 적용 요건을 확인한 금액이어야 합니다.",
+    "amountTreatment": "exact",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032175751",
+        "provision": "소득세법 제20조 제1항·제2항"
+      },
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032883555",
+        "provision": "소득세법 제138조 제1항"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032959705",
+        "provision": "소득세법 시행령 제38조"
+      },
+      {
+        "url": "https://nts.go.kr/comm/nttFileDownload.do?fileKey=ff29de40dd9e8092c03b51ae894c8144",
+        "provision": "국세청 2026년 귀속 개발자 설명회 자료, 인쇄면 35쪽 복수 근무지 사례"
+      }
+    ]
+  },
+  "employmentIncomeDeduction": {
+    "code": "employmentIncomeDeduction",
+    "taxYear": 2026,
+    "version": "2026.1",
+    "effectiveFrom": "2026-01-01",
+    "effectiveThrough": "2026-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-08",
+    "pendingReason": null,
+    "brackets": [
+      { "upperBound": 5000000, "rate": 0.70 },
+      { "upperBound": 15000000, "rate": 0.40 },
+      { "upperBound": 45000000, "rate": 0.15 },
+      { "upperBound": 100000000, "rate": 0.05 },
+      { "upperBound": null, "rate": 0.02 }
+    ],
+    "limit": 20000000,
+    "coveredDeductionCodes": [],
+    "conditions": "모든 일반 근무지의 총급여를 기준으로 한 차례 계산합니다. 공제액은 총급여와 법정 공제한도를 각각 넘을 수 없습니다.",
+    "amountTreatment": "exact",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029623697",
+        "provision": "소득세법 제47조 제1항·제3항·제5항"
+      },
+      {
+        "url": "https://nts.go.kr/comm/nttFileDownload.do?fileKey=ff29de40dd9e8092c03b51ae894c8144",
+        "provision": "국세청 2026년 귀속 개발자 설명회 자료, 인쇄면 76쪽 근로소득공제"
+      }
+    ]
+  },
+  "incomeDeductionLimit": {
+    "code": "incomeDeductionLimit",
+    "taxYear": 2026,
+    "version": "2026.1",
+    "effectiveFrom": "2026-01-01",
+    "effectiveThrough": "2026-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-08",
+    "pendingReason": null,
+    "brackets": [],
+    "limit": 25000000,
+    "coveredDeductionCodes": [
+      "housingDebt",
+      "ventureInvestment",
+      "smallBusinessMutualAid",
+      "housingSavings",
+      "employeeStockOwnership",
+      "longTermCollectiveInvestment",
+      "nationalGrowthFund",
+      "cardUse"
+    ],
+    "conditions": "조세특례제한법 제132조의2 열거 대상 중 개별 요건과 한도를 반영한 공제액을 합산합니다. 소득세법 제52조제1항 보험료와 조세특례제한법 제16조제1항제3호·제4호·제6호 출자·투자는 이 합계에서 제외합니다. 국민성장집합투자증권저축은 2026년 5월 12일 이후 가입 및 해당 시행일 이후 연말정산 또는 확정신고에 적용하는 요건을 반영한 금액만 입력합니다.",
+    "amountTreatment": "exact",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1019944145",
+        "provision": "조세특례제한법 제132조의2 제1항 및 제4항"
+      },
+      {
+        "url": "https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=001584",
+        "provision": "조세특례제한법 법률 제21612호 부칙 제1조~제3조"
+      },
+      {
+        "url": "https://www.law.go.kr/nwRvsLsInfoR.do?lsiSeq=286209",
+        "provision": "조세특례제한법 시행령 제93조의14 신설 개정문"
+      },
+      {
+        "url": "https://nts.go.kr/comm/nttFileDownload.do?fileKey=ff29de40dd9e8092c03b51ae894c8144",
+        "provision": "국세청 2026년 귀속 개발자 설명회 자료, 인쇄면 42쪽 종합한도 대상"
+      }
+    ]
+  },
+  "taxableIncome": {
+    "code": "taxableIncome",
+    "taxYear": 2026,
+    "version": "2026.1",
+    "effectiveFrom": "2026-01-01",
+    "effectiveThrough": "2026-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-08",
+    "pendingReason": null,
+    "brackets": [],
+    "limit": null,
+    "coveredDeductionCodes": [],
+    "conditions": "근로소득금액에서 인정되는 소득공제액을 차감하고 음수이면 0원을 적용합니다. 산정된 과세표준에서 1원 미만 끝수를 절사합니다.",
+    "amountTreatment": "truncateToWon",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032880925",
+        "provision": "소득세법 제14조 제2항"
+      },
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1026250393",
+        "provision": "소득세법 시행령 제196조 제2항"
+      },
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031067671",
+        "provision": "국고금 관리법 제47조 제2항"
+      },
+      {
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7870",
+        "provision": "국세청 연말정산 세액계산방법, 과세표준 계산"
+      }
+    ]
+  },
+  "progressiveTax": {
+    "code": "progressiveTax",
+    "taxYear": 2026,
+    "version": "2026.1",
+    "effectiveFrom": "2026-01-01",
+    "effectiveThrough": "2026-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-08",
+    "pendingReason": null,
+    "brackets": [
+      { "upperBound": 14000000, "rate": 0.06 },
+      { "upperBound": 50000000, "rate": 0.15 },
+      { "upperBound": 88000000, "rate": 0.24 },
+      { "upperBound": 150000000, "rate": 0.35 },
+      { "upperBound": 300000000, "rate": 0.38 },
+      { "upperBound": 500000000, "rate": 0.40 },
+      { "upperBound": 1000000000, "rate": 0.42 },
+      { "upperBound": null, "rate": 0.45 }
+    ],
+    "limit": null,
+    "coveredDeductionCodes": [],
+    "conditions": "거주자의 일반 누진세율을 적용하여 해당 과세표준에 대한 지방소득세·세액공제·감면 전 국세 산출식을 계산합니다. 확인되지 않은 산출세액 단위 처리는 적용하지 않습니다.",
+    "amountTreatment": "exact",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1033234173",
+        "provision": "소득세법 제55조 제1항"
+      },
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029626635",
+        "provision": "소득세법 제137조 제1항"
+      },
+      {
+        "url": "https://nts.go.kr/comm/nttFileDownload.do?fileKey=ff29de40dd9e8092c03b51ae894c8144",
+        "provision": "국세청 2026년 귀속 개발자 설명회 자료, 인쇄면 77쪽 산출세액 계산 흐름"
+      }
+    ]
+  },
+  "supplementaryRules": [
+    {
+      "code": "filingFormAmount",
+      "taxYear": 2026,
+      "version": "2026.1",
+      "effectiveFrom": "2026-03-20",
+      "effectiveThrough": "2026-12-31",
+      "verificationStatus": "verified",
+      "verifiedOn": "2026-12-08",
+      "pendingReason": null,
+      "brackets": [],
+      "limit": null,
+      "coveredDeductionCodes": [],
+      "conditions": "근로소득 원천징수영수증 서식에 기재하는 금액에만 적용합니다. 이 엔진의 내부 계산은 이 규칙을 호출하지 않습니다.",
+      "amountTreatment": "truncateToWon",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=164443847#page=4",
+          "provision": "소득세법 시행규칙 별지 제24호서식(1) 작성방법 16번"
+        }
+      ]
+    },
+    {
+      "code": "intermediateWonTreatment",
+      "taxYear": 2026,
+      "version": "2026.1",
+      "effectiveFrom": "2026-01-01",
+      "effectiveThrough": "2026-12-31",
+      "verificationStatus": "pending",
+      "verifiedOn": null,
+      "pendingReason": "근로소득공제와 산출세액의 내부 계산 단계마다 별도로 원 미만을 처리하는 근거는 확인되지 않았습니다. 법정 산식의 소수는 보존합니다.",
+      "brackets": [],
+      "limit": null,
+      "coveredDeductionCodes": [],
+      "conditions": "근로소득공제와 산출세액의 내부 계산에서 중간 결과를 별도 절사하거나 반올림하는 방식에 대한 검증 기록입니다.",
+      "amountTreatment": "exact",
+      "sources": [
+        {
+          "url": "https://nts.go.kr/comm/nttFileDownload.do?fileKey=ff29de40dd9e8092c03b51ae894c8144",
+          "provision": "국세청 2026년 귀속 개발자 설명회 자료, 인쇄면 76~77쪽 확인 범위"
+        },
+        {
+          "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031067671",
+          "provision": "국고금 관리법 제47조의 과세표준 및 국고 수입·지출 끝수 처리 구분"
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=164443847#page=4",
+          "provision": "소득세법 시행규칙 별지 제24호서식(1) 작성방법 16번의 적용 범위"
+        }
+      ]
+    }
+  ]
+}

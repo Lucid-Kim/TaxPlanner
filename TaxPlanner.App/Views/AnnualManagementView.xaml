@@ -1,0 +1,103 @@
+<UserControl x:Class="TaxPlanner.App.Views.AnnualManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:TaxPlanner.App.Controls">
+    <UserControl.Resources>
+        <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Margin" Value="0,0,8,6" />
+        </Style>
+    </UserControl.Resources>
+    <StackPanel Margin="0,10,0,0">
+        <StackPanel.Style>
+            <Style TargetType="StackPanel">
+                <Style.Triggers><DataTrigger Binding="{Binding Busy}" Value="True"><Setter Property="IsEnabled" Value="False" /></DataTrigger></Style.Triggers>
+            </Style>
+        </StackPanel.Style>
+        <TextBlock Text="{Binding Status}" Style="{StaticResource BodyTextStyle}" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="새 귀속연도와 기본정보 복사" Style="{StaticResource Heading}" />
+                <WrapPanel>
+                    <TextBlock Text="새 귀속연도" Style="{StaticResource BodyTextStyle}" Margin="0,5,6,0" />
+                    <TextBox Width="107" Margin="0,0,12,6" Text="{Binding NewYear, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputTextBoxStyle}"
+                             AutomationProperties.Name="새 귀속연도" />
+                    <TextBlock Text="복사할 연도" Style="{StaticResource BodyTextStyle}" Margin="0,5,6,0" />
+                    <ComboBox Width="104" Margin="0,0,8,6" ItemsSource="{Binding PriorYears}" SelectedItem="{Binding CopyYear}" AutomationProperties.Name="복사할 귀속연도" />
+                    <Button Content="귀속연도 만들기" Command="{Binding CreateYearCommand}" Style="{StaticResource Action}" />
+                </WrapPanel>
+                <TextBlock Text="복사 대상은 거주자·근무 형태와 가족 기본정보입니다. 새 연도의 자격과 금액은 다시 확인하세요."
+                           Style="{StaticResource BodyTextStyle}" />
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="귀속연도 세법" Style="{StaticResource Heading}" />
+                <TextBlock Text="{Binding ActiveVersion}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,6" />
+                <WrapPanel>
+                    <ComboBox Width="255" Margin="0,0,8,6" ItemsSource="{Binding Releases}" SelectedItem="{Binding SelectedRelease}" DisplayMemberPath="Caption"
+                              AutomationProperties.Name="세법 버전" />
+                    <Button Content="외부 세법 파일 검사" Style="{StaticResource Action}" Click="InspectRules" />
+                    <Button Content="선택 버전 적용" Style="{StaticResource Action}" Click="ConfirmRuleSelection" />
+                </WrapPanel>
+                <ItemsControl ItemsSource="{Binding ReleaseDetails}">
+                    <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Style="{StaticResource BodyTextStyle}" Margin="0,2,0,2" /></DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Expander Header="세법 선택 이력" Margin="0,8,0,0"><ItemsControl ItemsSource="{Binding ChangeHistory}" /></Expander>
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="연도 비교와 계산 재현" Style="{StaticResource Heading}" />
+                <TextBlock Text="비교 기준" Style="{StaticResource BodyTextStyle}" />
+                <ComboBox ItemsSource="{Binding Records}" SelectedItem="{Binding Before}" DisplayMemberPath="Label" Margin="0,3,0,8"
+                          AutomationProperties.Name="비교 기준 기록" />
+                <TextBlock Text="비교 대상 또는 재현할 기록" Style="{StaticResource BodyTextStyle}" />
+                <ComboBox ItemsSource="{Binding Records}" SelectedItem="{Binding After}" DisplayMemberPath="Label" Margin="0,3,0,10"
+                          AutomationProperties.Name="비교 대상 기록" />
+                <WrapPanel>
+                    <Button Content="두 기록 비교" Command="{Binding CompareCommand}" Style="{StaticResource Action}" />
+                    <Button Content="기록 재현" Command="{Binding ReplayCommand}" Style="{StaticResource Action}" />
+                    <Button Content="동일 연도의 세법 영향 비교" Command="{Binding CompareRulesCommand}" Style="{StaticResource Action}" />
+                </WrapPanel>
+                <TextBlock Text="{Binding ComparisonCaption}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,6" />
+                <DataGrid x:Name="AnnualComparisonGrid" ItemsSource="{Binding Lines}" AutoGenerateColumns="False" IsReadOnly="True"
+                          CanUserAddRows="False" MaxHeight="330" Style="{StaticResource TableStyle}" AutomationProperties.Name="연도 비교 결과">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="항목" Binding="{Binding Label}" Width="*" />
+                        <DataGridTextColumn Header="기준" Binding="{Binding Previous}" Width="130" />
+                        <DataGridTextColumn Header="비교" Binding="{Binding Current}" Width="130" />
+                        <DataGridTextColumn Header="변화" Binding="{Binding Change}" Width="130" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="실제 정산 기록" Style="{StaticResource Heading}" />
+                <TextBlock Text="화면 상단의 귀속연도에서 확인된 금액을 저장합니다. 정정 시 원래 기록을 보관합니다."
+                           Style="{StaticResource BodyTextStyle}" Margin="0,0,0,7" />
+                <controls:AdaptiveGrid MinimumItemWidth="170" MaximumColumns="4">
+                    <StackPanel Margin="0,0,10,9"><TextBlock Text="총급여" Style="{StaticResource BodyTextStyle}" /><TextBox Text="{Binding FiledGross}" Style="{StaticResource InputTextBoxStyle}" AutomationProperties.Name="실제 총급여" /></StackPanel>
+                    <StackPanel Margin="0,0,10,9"><TextBlock Text="기납부 소득세" Style="{StaticResource BodyTextStyle}" /><TextBox Text="{Binding FiledPrepaidIncome}" Style="{StaticResource InputTextBoxStyle}" AutomationProperties.Name="실제 기납부 소득세" /></StackPanel>
+                    <StackPanel Margin="0,0,10,9"><TextBlock Text="기납부 지방소득세" Style="{StaticResource BodyTextStyle}" /><TextBox Text="{Binding FiledPrepaidLocal}" Style="{StaticResource InputTextBoxStyle}" AutomationProperties.Name="실제 기납부 지방소득세" /></StackPanel>
+                    <StackPanel Margin="0,0,10,9"><TextBlock Text="결정소득세" Style="{StaticResource BodyTextStyle}" /><TextBox Text="{Binding FiledDecidedIncome}" Style="{StaticResource InputTextBoxStyle}" AutomationProperties.Name="실제 결정소득세" /></StackPanel>
+                    <StackPanel Margin="0,0,10,9"><TextBlock Text="결정지방소득세" Style="{StaticResource BodyTextStyle}" /><TextBox Text="{Binding FiledDecidedLocal}" Style="{StaticResource InputTextBoxStyle}" AutomationProperties.Name="실제 결정지방소득세" /></StackPanel>
+                    <StackPanel Margin="0,0,10,9"><TextBlock Text="소득공제액 (선택)" Style="{StaticResource BodyTextStyle}" /><TextBox Text="{Binding FiledDeductions}" Style="{StaticResource InputTextBoxStyle}" AutomationProperties.Name="실제 소득공제액" /></StackPanel>
+                    <StackPanel Margin="0,0,10,9"><TextBlock Text="세액공제액 (선택)" Style="{StaticResource BodyTextStyle}" /><TextBox Text="{Binding FiledCredits}" Style="{StaticResource InputTextBoxStyle}" AutomationProperties.Name="실제 세액공제액" /></StackPanel>
+                    <StackPanel Margin="0,0,10,9"><TextBlock Text="실제 차액 (양수 환급)" Style="{StaticResource BodyTextStyle}" /><TextBox Text="{Binding FiledBalance}" Style="{StaticResource InputTextBoxStyle}" AutomationProperties.Name="실제 환급 또는 추가 납부액" /></StackPanel>
+                </controls:AdaptiveGrid>
+                <WrapPanel>
+                    <Button Content="실제 정산 저장" Command="{Binding SaveFiledCommand}" Style="{StaticResource Action}" />
+                    <Button Content="비교 대상의 실제 정산 정정" Command="{Binding PrepareCorrectionCommand}" Style="{StaticResource Action}" />
+                    <Button Content="입력 초기화" Command="{Binding ClearFiledCommand}" Style="{StaticResource Action}" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

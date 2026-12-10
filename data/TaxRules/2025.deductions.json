@@ -1,0 +1,21 @@
+{
+  "taxYear": 2025,
+  "version": "2025-card.1",
+  "verifiedOn": "2026-12-08",
+  "personal": null,
+  "card": {
+    "thresholdRate": 0.25, "cultureSalaryLimit": 70000000,
+    "creditRate": 0.15, "debitRate": 0.30, "cultureRate": 0.30, "marketRate": 0.40,
+    "transitRate": 0.40, "usedCarEligibleRate": 0.10, "sportsFacilityFrom": "2025-07-01",
+    "lowerSalaryBaseLimits": [3000000, 3000000, 3000000],
+    "higherSalaryBaseLimits": [2500000, 2500000, 2500000],
+    "lowerSalaryAdditionalLimit": 3000000, "higherSalaryAdditionalLimit": 2000000
+  },
+  "housing": null,
+  "growthFund": null,
+  "sources": [
+    { "url": "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20250701&lsiSeq=269877&urlMode=lsInfoP", "provision": "2025년 시행 조세특례제한법 제126조의2" },
+    { "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347979", "provision": "국세청 2025년 귀속 연말정산 안내" },
+    { "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&mi=6456", "provision": "국세청 신용카드·현금영수증 소득공제 안내" }
+  ]
+}

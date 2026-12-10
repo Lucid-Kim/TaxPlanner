@@ -1,0 +1,11 @@
+<Project>
+  <Target Name="UseServicedReleaseRuntime" BeforeTargets="ProcessFrameworkReferences" Condition="'$(TaxPlannerReleaseRuntimeVersion)' != ''">
+    <ItemGroup>
+      <KnownFrameworkReference Update="Microsoft.NETCore.App;Microsoft.WindowsDesktop.App;Microsoft.WindowsDesktop.App.WPF;Microsoft.WindowsDesktop.App.WindowsForms"
+                               Condition="'%(KnownFrameworkReference.TargetFramework)' == 'net10.0'"
+                               LatestRuntimeFrameworkVersion="$(TaxPlannerReleaseRuntimeVersion)" />
+      <KnownAppHostPack Update="Microsoft.NETCore.App" Condition="'%(KnownAppHostPack.TargetFramework)' == 'net10.0'"
+                        AppHostPackVersion="$(TaxPlannerReleaseRuntimeVersion)" />
+    </ItemGroup>
+  </Target>
+</Project>

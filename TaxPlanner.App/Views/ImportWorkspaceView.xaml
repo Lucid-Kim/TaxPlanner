@@ -1,0 +1,132 @@
+<UserControl x:Class="TaxPlanner.App.Views.ImportWorkspaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:TaxPlanner.App.Controls"
+             Foreground="{DynamicResource TextBrush}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+        <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Margin" Value="0,0,8,6" />
+        </Style>
+        <Style x:Key="ImportTable" TargetType="DataGrid" BasedOn="{StaticResource TableStyle}">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="CanUserDeleteRows" Value="False" />
+            <Setter Property="EnableRowVirtualization" Value="True" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+            <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        </Style>
+    </UserControl.Resources>
+    <StackPanel DataContext="{Binding Import}">
+        <Border Style="{StaticResource CardStyle}" Background="{DynamicResource AccentTintBrush}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="{Binding ScopeLabel}" Style="{StaticResource Heading}" />
+                <TextBlock Text="{Binding Status}" AutomationProperties.LiveSetting="Polite" Style="{StaticResource BodyTextStyle}" />
+                <WrapPanel Margin="0,10,0,0">
+                    <Button Content="파일 선택" Click="OpenFile" IsEnabled="{Binding CanEdit}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,6" />
+                    <Button Content="분석 취소" Command="{Binding CancelOperationCommand}" Style="{StaticResource Action}"
+                            Visibility="{Binding Busy, Converter={StaticResource Visible}}" />
+                    <Button Content="엑셀 입력 양식 저장" Click="SaveTemplate" IsEnabled="{Binding CanEdit}" Style="{StaticResource Action}" />
+                    <Button Content="정산 결과 엑셀 저장" Click="SaveCalculations" IsEnabled="{Binding CanEdit}" Style="{StaticResource Action}" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Visibility="{Binding HasFile, Converter={StaticResource Visible}}" IsEnabled="{Binding CanEdit}">
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{Binding FileLabel}" Style="{StaticResource Heading}" />
+                    <ItemsControl ItemsSource="{Binding Notices}" Margin="0,0,0,6">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <WrapPanel>
+                        <Button Content="행 직접 추가" Command="{Binding AddRowCommand}" Style="{StaticResource Action}" />
+                        <Button Content="기존 자료와 비교" Command="{Binding ReviewCommand}" Style="{StaticResource Action}" />
+                        <Button Content="선택 항목 적용" Click="ApplyReviewed" IsEnabled="{Binding CanApply}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,6" />
+                        <Button Content="현재 미리보기 닫기" Command="{Binding DiscardCommand}" Style="{StaticResource Action}" />
+                    </WrapPanel>
+                    <DataGrid x:Name="PreviewGrid" ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}"
+                              Style="{StaticResource ImportTable}" MaxHeight="300" AutomationProperties.Name="가져올 행 미리보기">
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="적용" Binding="{Binding Include, UpdateSourceTrigger=PropertyChanged}" Width="55" />
+                            <DataGridTextColumn Header="원본 위치" Binding="{Binding Origin.Location}" Width="155" IsReadOnly="True" />
+                            <DataGridTextColumn Header="종류" Binding="{Binding CategoryLabel}" Width="105" IsReadOnly="True" />
+                            <DataGridTextColumn Header="추출·수정 값" Binding="{Binding Summary}" Width="*" MinWidth="130" IsReadOnly="True" />
+                            <DataGridTextColumn Header="비교 상태" Binding="{Binding State}" Width="106" IsReadOnly="True" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="선택한 행 수정" Style="{StaticResource Heading}" />
+                    <TextBlock Text="{Binding SelectedRow.Reason}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding SelectedRow.Existing, StringFormat='기존 값 · {0}'}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,8" />
+                    <WrapPanel Margin="0,0,0,8">
+                        <ComboBox Width="175" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Label"
+                                  AutomationProperties.Name="선택한 행의 자료 종류" Margin="0,0,10,5" />
+                        <CheckBox Content="원본 항목과 값을 확인함" IsChecked="{Binding SelectedRow.SourceConfirmed}"
+                                  Visibility="{Binding SelectedRow.RequiresReview, Converter={StaticResource Visible}}" VerticalAlignment="Center" />
+                    </WrapPanel>
+                    <Expander Header="사용자 정의 CSV 원본 열" Visibility="{Binding SelectedRow.HasSourceValues, Converter={StaticResource Visible}}" Margin="0,0,0,8">
+                        <TextBox Text="{Binding SelectedRow.SourceValues, Mode=OneWay}" IsReadOnly="True" MaxHeight="130" TextWrapping="Wrap"
+                                 Style="{StaticResource InputTextBoxStyle}" VerticalScrollBarVisibility="Auto" />
+                    </Expander>
+                    <ItemsControl ItemsSource="{Binding Fields}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><controls:AdaptiveGrid MinimumItemWidth="168" MaximumColumns="5" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,10,10">
+                                    <TextBlock Text="{Binding Label}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
+                                    <ComboBox IsEditable="True" IsTextSearchEnabled="False" ItemsSource="{Binding Options}"
+                                              Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{Binding Label}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Expander Header="PDF 원문 미리보기" Margin="0,0,0,12" Visibility="{Binding HasPdf, Converter={StaticResource Visible}}">
+                <StackPanel>
+                    <ComboBox Width="150" HorizontalAlignment="Left" ItemsSource="{Binding PdfPages}" SelectedItem="{Binding SelectedPage}"
+                              DisplayMemberPath="Number" AutomationProperties.Name="원본 PDF 쪽 선택" Margin="0,8,0,6" />
+                    <TextBox Text="{Binding SelectedPageText, Mode=OneWay}" IsReadOnly="True" MaxHeight="220" TextWrapping="Wrap"
+                             Style="{StaticResource InputTextBoxStyle}" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="원본 PDF 추출 텍스트" />
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="가져오기 이력" Style="{StaticResource Heading}" />
+                <DataGrid x:Name="HistoryGrid" ItemsSource="{Binding HistoryRows}" SelectedItem="{Binding SelectedHistory}"
+                          Style="{StaticResource ImportTable}" IsReadOnly="True" MaxHeight="265" AutomationProperties.Name="가져오기 이력">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="일시" Binding="{Binding Date}" Width="*" MinWidth="145" />
+                        <DataGridTextColumn Header="파일 형식" Binding="{Binding Format}" Width="100" />
+                        <DataGridTextColumn Header="저장 건수" Binding="{Binding Item.RecordCount}" Width="100" />
+                        <DataGridTextColumn Header="상태" Binding="{Binding Status}" Width="95" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Button Content="선택한 가져오기 취소" IsEnabled="{Binding CanUndo}" Click="UndoImport" HorizontalAlignment="Left"
+                        Style="{StaticResource Action}" Margin="0,8,0,4" />
+                <Expander Header="적용된 원본 위치">
+                    <TextBox Text="{Binding SelectedHistory.Sources, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="130"
+                             VerticalScrollBarVisibility="Auto" Style="{StaticResource InputTextBoxStyle}" />
+                </Expander>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

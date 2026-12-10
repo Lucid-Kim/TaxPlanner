@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:taxplanner:tax-rule-package:v1",
+  "title": "TaxPlanner 귀속연도 세법 버전 묶음",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "taxYear", "version", "baseJson", "deductionJson", "creditJson"],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "taxYear": { "type": "integer", "minimum": 1900, "maximum": 9998 },
+    "version": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "baseJson": { "type": "string", "minLength": 1, "maxLength": 262144 },
+    "deductionJson": { "type": ["string", "null"], "maxLength": 262144 },
+    "creditJson": { "type": ["string", "null"], "maxLength": 262144 }
+  }
+}

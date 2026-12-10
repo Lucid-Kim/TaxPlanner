@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\data\TaxRules\*.json"
+          Link="data\TaxRules\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <EmbeddedResource Include="..\data\TaxRules\manifest.json" LogicalName="TaxPlanner.RuleManifest" />
+    <EmbeddedResource Include="..\data\TaxRules\*.json" Exclude="..\data\TaxRules\manifest.json"
+                      LogicalName="TaxPlanner.BundledRules.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

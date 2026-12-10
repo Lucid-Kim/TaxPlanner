@@ -1,0 +1,52 @@
+{
+  "releases": [
+    {
+      "creditDocument": null,
+      "strategy": "employment-v1",
+      "baseDocument": {
+        "sha256": "EF0D83A1B317B8206D7E68A882C901222A45BA99C6BC5B9BEB6DC567FACABE39",
+        "file": "2025.json"
+      },
+      "effectiveThrough": "2025-12-31",
+      "isDefault": true,
+      "effectiveFrom": "2025-01-01",
+      "changes": [
+        "국세청 2025년 귀속 안내로 총급여·근로소득공제·종합한도·누진세율을 확인했습니다. 카드 규칙을 포함하며 세액공제와 감면 전체는 검증 대기입니다."
+      ],
+      "taxYear": 2025,
+      "publishedOn": "2026-12-09",
+      "status": "Pending",
+      "version": "2025-reference.1",
+      "deductionDocument": {
+        "sha256": "F145E1BDEEC75224EC742C8F99E8970F558D4435C5B4BE701501C04677D3CD0E",
+        "file": "2025.deductions.json"
+      }
+    },
+    {
+      "creditDocument": {
+        "sha256": "81F467BAC627C752FCEBA6F06050F5687A9E99351CE2AAAE2BBBB5359C648826",
+        "file": "2026.credits.json"
+      },
+      "strategy": "employment-v1",
+      "baseDocument": {
+        "sha256": "3AE08C87EE5408EF7694D9403E53E983430B3CE21F0546CBF395D7ADCEFE0965",
+        "file": "2026.json"
+      },
+      "effectiveThrough": "2026-12-31",
+      "isDefault": true,
+      "effectiveFrom": "2026-01-01",
+      "changes": [
+        "기존 2026년 귀속 기본 세율, 소득공제, 세액공제와 감면의 검증 범위를 보관했습니다. 개별 확인 대기 특례는 기존 상태를 유지합니다."
+      ],
+      "taxYear": 2026,
+      "publishedOn": "2026-12-09",
+      "status": "Verified",
+      "version": "2026-settlement.1",
+      "deductionDocument": {
+        "sha256": "CF14097D9983A54079D34B0F93FEB0E8C2DBF8E321E3E3DB4BFD43B15BB9EC87",
+        "file": "2026.deductions.json"
+      }
+    }
+  ],
+  "formatVersion": 1
+}

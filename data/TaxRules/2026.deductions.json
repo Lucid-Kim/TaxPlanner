@@ -1,0 +1,54 @@
+{
+  "taxYear": 2026,
+  "version": "2026-deductions.1",
+  "verifiedOn": "2026-12-08",
+  "personal": {
+    "basicAmount": 1500000, "incomeLimit": 1000000, "salaryOnlyLimit": 5000000,
+    "childMaxAge": 20, "parentMinAge": 60, "seniorMinAge": 70,
+    "seniorAmount": 1000000, "disabilityAmount": 2000000,
+    "womenIncomeLimit": 30000000, "womenAmount": 500000, "singleParentAmount": 1000000
+  },
+  "card": {
+    "thresholdRate": 0.25, "cultureSalaryLimit": 70000000,
+    "creditRate": 0.15, "debitRate": 0.30, "cultureRate": 0.30, "marketRate": 0.40,
+    "transitRate": 0.40, "usedCarEligibleRate": 0.10, "sportsFacilityFrom": "2025-07-01",
+    "lowerSalaryBaseLimits": [3000000, 3500000, 4000000],
+    "higherSalaryBaseLimits": [2500000, 2750000, 3000000],
+    "lowerSalaryAdditionalLimit": 3000000, "higherSalaryAdditionalLimit": 2000000
+  },
+  "housing": {
+    "savingsSalaryLimit": 70000000, "savingsContributionLimit": 3000000, "savingsRate": 0.40,
+    "rentalRate": 0.40, "rentalWithSavingsLimit": 4000000, "privateRentalSalaryLimit": 50000000,
+    "institutionalRentalMonths": 3, "privateRentalMonths": 1,
+    "privateRentalEarlierRateFrom": "2024-03-22", "privateRentalEarlierRate": 0.035,
+    "privateRentalCurrentRateFrom": "2025-03-21", "privateRentalCurrentRate": 0.031,
+    "currentMortgageAcquiredFrom": "2024-01-01", "mortgageValueLimit": 600000000,
+    "mortgageStandardYears": 15, "mortgageShortYears": 10,
+    "mortgageFixedAndAmortizingLimit": 20000000, "mortgageFixedOrAmortizingLimit": 18000000,
+    "mortgageStandardLimit": 8000000, "mortgageShortLimit": 6000000, "mortgageRegistrationMonths": 3
+  },
+  "growthFund": {
+    "subscriptionFrom": "2026-05-12", "subscriptionThrough": "2030-12-31", "adultAge": 19, "minimumAge": 15, "minimumInvestmentYears": 3,
+    "limit": 18000000,
+    "brackets": [
+      { "upperBound": 30000000, "rate": 0.40 },
+      { "upperBound": 50000000, "rate": 0.20 },
+      { "upperBound": 70000000, "rate": 0.10 },
+      { "upperBound": null, "rate": 0.00 }
+    ]
+  },
+  "sources": [
+    { "url": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034033843", "provision": "소득세법 제50조" },
+    { "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031622827", "provision": "소득세법 제51조" },
+    { "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1001060915", "provision": "소득세법 제53조" },
+    { "url": "https://www.law.go.kr/LSW/lsLinkProc.do?joNo=010600&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11", "provision": "소득세법 시행령 제106조" },
+    { "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&efGubun=Y&efYd=20260701&joAllCheck=Y&lsiSeq=280405&mokChaChk=N#page=39", "provision": "소득세법 제51조의3·제52조제1항" },
+    { "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033516335", "provision": "조세특례제한법 제126조의2" },
+    { "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031681029", "provision": "조세특례제한법 시행령 제121조의2" },
+    { "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031132127", "provision": "조세특례제한법 제87조제2항" },
+    { "url": "https://j.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239033&mi=40680", "provision": "국세청 주택자금공제 및 소득세법 제52조제4항~제6항" },
+    { "url": "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=126618", "provision": "소득세법 시행령 제112조" },
+    { "url": "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=114654", "provision": "소득세법 시행규칙 제57조" },
+    { "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1033071443", "provision": "조세특례제한법 제91조의28 및 법률 제21612호 부칙" }
+  ]
+}

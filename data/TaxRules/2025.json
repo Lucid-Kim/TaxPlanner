@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "taxYear": 2025,
+  "version": "2025.1",
+  "income": {
+    "code": "income",
+    "taxYear": 2025,
+    "version": "2025.1",
+    "effectiveFrom": "2025-01-01",
+    "effectiveThrough": "2025-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-09",
+    "pendingReason": null,
+    "brackets": [],
+    "limit": null,
+    "coveredDeductionCodes": [],
+    "conditions": "거주자의 일반 근로소득을 대상으로 합니다. 근무지별 연간 근로소득에는 비과세 근로소득이 포함되어 있어야 하고, 별도 입력한 비과세액은 적용 요건을 확인한 금액이어야 합니다.",
+    "amountTreatment": "exact",
+    "sources": [
+      {
+        "provision": "소득세법 제20조",
+        "url": "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20250101&lsiSeq=267581"
+      },
+      {
+        "provision": "국세청 2025년 귀속 연말정산 방법",
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347723"
+      }
+    ]
+  },
+  "employmentIncomeDeduction": {
+    "code": "employmentIncomeDeduction",
+    "taxYear": 2025,
+    "version": "2025.1",
+    "effectiveFrom": "2025-01-01",
+    "effectiveThrough": "2025-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-09",
+    "pendingReason": null,
+    "brackets": [
+      {
+        "upperBound": 5000000,
+        "rate": 0.7
+      },
+      {
+        "upperBound": 15000000,
+        "rate": 0.4
+      },
+      {
+        "upperBound": 45000000,
+        "rate": 0.15
+      },
+      {
+        "upperBound": 100000000,
+        "rate": 0.05
+      },
+      {
+        "upperBound": null,
+        "rate": 0.02
+      }
+    ],
+    "limit": 20000000,
+    "coveredDeductionCodes": [],
+    "conditions": "모든 일반 근무지의 총급여를 기준으로 한 차례 계산합니다. 공제액은 총급여와 법정 공제한도를 각각 넘을 수 없습니다.",
+    "amountTreatment": "exact",
+    "sources": [
+      {
+        "provision": "소득세법 제47조",
+        "url": "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20250101&lsiSeq=267581"
+      },
+      {
+        "provision": "국세청 2025년 귀속 연말정산 방법",
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347723"
+      }
+    ]
+  },
+  "incomeDeductionLimit": {
+    "code": "incomeDeductionLimit",
+    "taxYear": 2025,
+    "version": "2025.1",
+    "effectiveFrom": "2025-01-01",
+    "effectiveThrough": "2025-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-09",
+    "pendingReason": null,
+    "brackets": [],
+    "limit": 25000000,
+    "coveredDeductionCodes": [
+      "housingDebt",
+      "ventureInvestment",
+      "smallBusinessMutualAid",
+      "housingSavings",
+      "employeeStockOwnership",
+      "longTermCollectiveInvestment",
+      "cardUse"
+    ],
+    "conditions": "2025년 귀속 조세특례제한법에서 정한 종합한도 대상 공제액에 한도를 적용합니다.",
+    "amountTreatment": "exact",
+    "sources": [
+      {
+        "provision": "소득세법 시행규칙 2025.3.21 서식 소득공제 종합한도 부표",
+        "url": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110202&flSeq=151083979&gubun=#page=16"
+      },
+      {
+        "provision": "국세청 2025년 귀속 종합한도 2,500만원 안내",
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347723"
+      }
+    ]
+  },
+  "taxableIncome": {
+    "code": "taxableIncome",
+    "taxYear": 2025,
+    "version": "2025.1",
+    "effectiveFrom": "2025-01-01",
+    "effectiveThrough": "2025-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-09",
+    "pendingReason": null,
+    "brackets": [],
+    "limit": null,
+    "coveredDeductionCodes": [],
+    "conditions": "근로소득금액에서 인정되는 소득공제액을 차감하고 음수이면 0원을 적용합니다. 산정된 과세표준에서 1원 미만 끝수를 절사합니다.",
+    "amountTreatment": "truncateToWon",
+    "sources": [
+      {
+        "provision": "소득세법 제14조 및 국고금 관리법 제47조",
+        "url": "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20250101&lsiSeq=267581"
+      },
+      {
+        "provision": "국세청 2025년 귀속 연말정산 방법",
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347723"
+      },
+      {
+        "provision": "국고금 관리법 제47조 제2항",
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031067671"
+      }
+    ]
+  },
+  "progressiveTax": {
+    "code": "progressiveTax",
+    "taxYear": 2025,
+    "version": "2025.1",
+    "effectiveFrom": "2025-01-01",
+    "effectiveThrough": "2025-12-31",
+    "verificationStatus": "verified",
+    "verifiedOn": "2026-12-09",
+    "pendingReason": null,
+    "brackets": [
+      {
+        "upperBound": 14000000,
+        "rate": 0.06
+      },
+      {
+        "upperBound": 50000000,
+        "rate": 0.15
+      },
+      {
+        "upperBound": 88000000,
+        "rate": 0.24
+      },
+      {
+        "upperBound": 150000000,
+        "rate": 0.35
+      },
+      {
+        "upperBound": 300000000,
+        "rate": 0.38
+      },
+      {
+        "upperBound": 500000000,
+        "rate": 0.4
+      },
+      {
+        "upperBound": 1000000000,
+        "rate": 0.42
+      },
+      {
+        "upperBound": null,
+        "rate": 0.45
+      }
+    ],
+    "limit": null,
+    "coveredDeductionCodes": [],
+    "conditions": "거주자의 일반 누진세율을 적용하여 해당 과세표준에 대한 지방소득세·세액공제·감면 전 국세 산출식을 계산합니다. 확인되지 않은 산출세액 단위 처리는 적용하지 않습니다.",
+    "amountTreatment": "exact",
+    "sources": [
+      {
+        "provision": "소득세법 제55조",
+        "url": "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20250101&lsiSeq=267581"
+      },
+      {
+        "provision": "국세청 2025년 귀속 연말정산 방법",
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347723"
+      }
+    ]
+  },
+  "supplementaryRules": []
+}
