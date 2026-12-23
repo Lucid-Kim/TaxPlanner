@@ -203,3 +203,8 @@ Debug와 Release 각각 빌드 경고·오류 0건, 자동 테스트 217건 통�
 ## 저장소 등록 전 검증
 
 Windows에서 `dotnet build -c Release`와 `dotnet test -c Release`를 실행했다. 빌드는 경고·오류 0건이고, 테스트 217건이 통과했다. Git 등록 대상은 소스, 프로젝트 설정, 공개 세법 규칙과 개발·사용 문서이며 운영 자료, 백업, 로그 및 게시 산출물은 제외했다.
+
+## 2026-12-10 · 간편판 정산 상세보기
+
+- 최초 병렬 빌드와 게시 중 중첩 빌드(Core.pdb 누락)가 실패했습니다. 게시 종료 후 dotnet build TaxPlanner.sln -c Release -m:1 -p:UseSharedCompilation=false --no-restore 경고·오류 0건, dotnet test TaxPlanner.sln -c Release --no-build -m:1 전체 217건 통과.
+- Windows x64 게시본 --verify-release 합성 검증 통과. 총급여 5천만 원, 기납부 국세 300만 원에 지방세 30만 / 726,250 / 80만 원을 입력해 각각 추가 납부 426,250원, 0원, 환급 73,750원을 확인했습니다. 초기 접힘, 3단계 펼침, 공제 표시, 입력 변경 시 상세 초기화도 확인했습니다. 실제 신고 자료 대조 및 물리 키보드 조작은 미검증입니다.

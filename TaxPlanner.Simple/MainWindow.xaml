@@ -218,7 +218,46 @@
                                 </StackPanel>
                             </Border>
                             <StackPanel Visibility="{Binding ShowDetails, Converter={StaticResource VisibleWhenTrue}}">
-                                <ItemsControl ItemsSource="{Binding Breakdown}" ItemTemplate="{StaticResource ResultLine}" />
+                                <Expander x:Name="StatementToggle" IsExpanded="{Binding StatementOpen}" Margin="0,0,0,10">
+                                    <Expander.Style>
+                                        <Style TargetType="Expander">
+                                            <Setter Property="Header" Value="상세보기" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsExpanded" Value="True">
+                                                    <Setter Property="Header" Value="상세보기 접기" />
+                                                </Trigger>
+                                                <DataTrigger Binding="{Binding Statement.Count}" Value="0">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Expander.Style>
+                                    <ItemsControl x:Name="StatementRows" ItemsSource="{Binding Statement}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="2,14,2,0">
+                                                    <TextBlock Text="{Binding Title}" Foreground="{StaticResource Primary}" FontSize="15" FontWeight="Bold" />
+                                                    <TextBlock Text="{Binding Explanation}" Style="{StaticResource Hint}" Margin="0,4,0,10" />
+                                                    <ItemsControl ItemsSource="{Binding Lines}" ItemTemplate="{StaticResource ResultLine}" />
+                                                    <Border Background="#E8F3ED" CornerRadius="6" Padding="8,9,8,0">
+                                                        <ContentControl Content="{Binding Total}" ContentTemplate="{StaticResource ResultLine}" />
+                                                    </Border>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Expander>
+                                <ItemsControl ItemsSource="{Binding Breakdown}" ItemTemplate="{StaticResource ResultLine}">
+                                    <ItemsControl.Style>
+                                        <Style TargetType="ItemsControl">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding StatementOpen}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ItemsControl.Style>
+                                </ItemsControl>
                                 <Expander Header="계산 근거" Margin="0,3,0,0">
                                     <ItemsControl ItemsSource="{Binding Trace}" ItemTemplate="{StaticResource ResultLine}" Margin="10,8,0,0" />
                                 </Expander>

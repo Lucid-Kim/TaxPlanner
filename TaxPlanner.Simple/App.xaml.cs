@@ -68,6 +68,13 @@ public partial class App : Application
             await window.Dispatcher.InvokeAsync(static () => { }, DispatcherPriority.ApplicationIdle);
             report["resultRendered"] = window.FindName("ResultTotal") is TextBlock { Text: "426,250원" }
                 && viewModel.ResultTitle == "예상 추가 납부액" && viewModel.Trace.Count > 0;
+            var toggle = (Expander)window.FindName("StatementToggle");
+            report["statementStartsClosed"] = toggle.IsVisible && !toggle.IsExpanded;
+            toggle.SetCurrentValue(Expander.IsExpandedProperty, true);
+            await window.Dispatcher.InvokeAsync(static () => { }, DispatcherPriority.ApplicationIdle);
+            report["statementRendered"] = window.FindName("StatementRows") is ItemsControl { IsVisible: true, Items.Count: 3 }
+                && viewModel.Statement[1].Lines.Any(line => line.Label.Contains("근로소득세액공제"))
+                && viewModel.Statement[2].Total.Value == "추가 납부 426,250원";
             var visual = (FrameworkElement)window.Content;
             var bounds = new Rect(0, 0, visual.ActualWidth + visual.Margin.Left + visual.Margin.Right,
                 visual.ActualHeight + visual.Margin.Top + visual.Margin.Bottom);
@@ -84,6 +91,13 @@ public partial class App : Application
             var png = new PngBitmapEncoder();
             png.Frames.Add(BitmapFrame.Create(preview));
             using (var file = new FileStream(Path.ChangeExtension(reportPath, ".png"), FileMode.CreateNew)) { png.Save(file); }
+            local.Text = "726,250";
+            report["editClearsStatement"] = !viewModel.StatementOpen && viewModel.Statement.Count == 0;
+            viewModel.CalculateCommand.Execute(null);
+            report["evenStatement"] = viewModel.Statement.Last().Total.Value == "0원";
+            local.Text = "800,000";
+            viewModel.CalculateCommand.Execute(null);
+            report["refundStatement"] = viewModel.Statement.Last().Total.Value == "환급 73,750원";
             viewModel.ResetCommand.Execute(null);
             report["resetClearsAmounts"] = viewModel.RequiredAmounts.All(entry => entry.Text.Length == 0)
                 && viewModel.ResultAmount == "—";

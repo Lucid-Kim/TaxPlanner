@@ -98,6 +98,8 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] private IReadOnlyList<DetailLine> breakdown = [];
     [ObservableProperty] private IReadOnlyList<DetailLine> trace = [];
     [ObservableProperty] private bool showDetails;
+    [ObservableProperty] private bool statementOpen;
+    [ObservableProperty] private IReadOnlyList<StatementSection> statement = [];
 
     protected override void OnPropertyChanged(PropertyChangedEventArgs e)
     {
@@ -182,6 +184,7 @@ public sealed partial class MainViewModel : ObservableObject
         var exclusions = HasRent && SelectedRentChoice?.MeetsRequirements == false
             ? new[] { "요건 미충족으로 선택한 월세는 세액공제에서 제외했습니다." } : [];
         Messages = result.Warnings.Concat(incomeWarnings).Concat(exclusions).Distinct().ToArray();
+        Statement = balance.HasValue ? BuildStatement(result) : [];
         ShowDetails = true;
     }
 
@@ -210,6 +213,8 @@ public sealed partial class MainViewModel : ObservableObject
         Messages = [];
         Breakdown = [];
         Trace = [];
+        StatementOpen = false;
+        Statement = [];
         ShowDetails = false;
     }
 
